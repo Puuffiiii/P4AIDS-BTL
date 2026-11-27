@@ -1,0 +1,5 @@
+_base_: e3_representation.yaml
+name: e4_stress
+experiments:
+  enabled: [e0, e1, e2, e3, e4]
+

@@ -1,0 +1,79 @@
+name: livedoor_e0_e5
+
+data:
+  path: data/raw
+  format: auto
+  encoding: utf-8
+  recursive: true
+  columns: {}
+  split:
+    train_size: 0.70
+    validation_size: 0.15
+    test_size: 0.15
+    group_column: near_duplicate_group
+  normalization:
+    unicode_form: NFC
+    collapse_whitespace: true
+  near_duplicates:
+    enabled: false
+    char_ngram: 5
+    cosine_threshold: 0.92
+    min_df: 2
+    max_features: 100000
+
+model:
+  classifier: linear_svc
+  input_fields: [title, body]
+  separator: "\n[BODY]\n"
+  representation: char
+  vectorizer:
+    ngram_range: [2, 4]
+    min_df: 2
+    max_df: 1.0
+    sublinear_tf: true
+    max_features: null
+  linear_svc:
+    C: 1.0
+    class_weight: null
+    max_iter: 10000
+
+markers:
+  rules_path: configs/marker_rules.json
+  placeholder: "[EDITORIAL_REMOVED]"
+  require_semantic_review: true
+
+experiments:
+  enabled: [e0, e1, e2, e3, e4, e5]
+  field_ablation:
+    - [title]
+    - [body]
+    - [title, body]
+  representations:
+    - name: char_2_4
+      representation: char
+      ngram_range: [2, 4]
+    - name: sudachi_a
+      representation: sudachi
+      mode: A
+    - name: sudachi_b
+      representation: sudachi
+      mode: B
+    - name: sudachi_c
+      representation: sudachi
+      mode: C
+  top_features_per_class: 20
+
+train:
+  seeds: [42]
+  deterministic: true
+
+eval:
+  primary_metric: macro_f1
+  bootstrap_replicates: 2000
+  confidence_level: 0.95
+  zero_division: 0
+
+output:
+  root: outputs
+  save_models: true
+  save_figures: true

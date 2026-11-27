@@ -1,0 +1,5 @@
+_base_: e1_char_svm.yaml
+name: e2_field_ablation
+experiments:
+  enabled: [e0, e1, e2]
+

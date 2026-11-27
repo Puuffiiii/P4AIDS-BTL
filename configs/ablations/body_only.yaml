@@ -1,0 +1,5 @@
+_base_: ../e1_char_svm.yaml
+name: abl_body_only
+model:
+  input_fields: [body]
+

@@ -1,0 +1,41 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.idea/
+.vscode/
+.ipynb_checkpoints/
+
+# Licensed/raw data and derived article text must remain local.
+data/raw/*
+data/interim/*
+data/processed/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/processed/.gitkeep
+
+# Generated experiment artifacts.
+outputs/*
+!outputs/tables/
+!outputs/figures/
+!outputs/models/
+!outputs/predictions/
+!outputs/logs/
+!outputs/**/.gitkeep
+*.joblib
+*.pth
+*.pt
+*.log
+
+# LaTeX build artifacts (source remains tracked).
+manuscripts/*.aux
+manuscripts/*.bbl
+manuscripts/*.blg
+manuscripts/*.log
+manuscripts/*.out
+manuscripts/*.pdf
+

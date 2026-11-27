@@ -1,0 +1,6 @@
+_base_: ../e1_char_svm.yaml
+name: repr_char_3_5
+model:
+  vectorizer:
+    ngram_range: [3, 5]
+

@@ -1,0 +1,14 @@
+{
+  "dataset_name": "Livedoor News Corpus",
+  "download_page": "https://www.kaggle.com/datasets/vochicong/livedoor-news",
+  "source_version": "[TO_VERIFY]",
+  "download_date": "[TO_FILL]",
+  "source_filename": "[TO_VERIFY]",
+  "sha256": "[GENERATED_BY_PIPELINE]",
+  "rows": "[GENERATED_BY_PIPELINE]",
+  "columns": ["[GENERATED_BY_PIPELINE]"],
+  "number_of_classes": "[GENERATED_BY_PIPELINE]",
+  "label_mapping": "[GENERATED_BY_PIPELINE]",
+  "license_notes": "[TO_VERIFY]",
+  "exclusions": "[TO_FILL]"
+}

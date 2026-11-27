@@ -1,0 +1,6 @@
+_base_: ../e1_char_svm.yaml
+name: repr_sudachi_c
+model:
+  representation: sudachi
+  sudachi_mode: C
+

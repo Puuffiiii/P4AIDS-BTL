@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "locked": true,
+  "placeholder": "[EDITORIAL_REMOVED]",
+  "rules": [
+    {
+      "id": "replace_after_human_review",
+      "pattern": "REPLACE_WITH_VERIFIED_REGEX",
+      "fields": ["body"],
+      "flags": ["MULTILINE"],
+      "enabled": false,
+      "approved": false,
+      "semantic_review": "uncertain",
+      "rationale": "Fill only after train/validation audit; never infer from test labels."
+    }
+  ]
+}
+

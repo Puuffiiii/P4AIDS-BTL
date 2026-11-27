@@ -1,0 +1,5 @@
+_base_: _base_.yaml
+name: e1_char_svm
+experiments:
+  enabled: [e0, e1]
+
