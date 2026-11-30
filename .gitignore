@@ -2,6 +2,8 @@ __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
 htmlcov/
 .venv/
@@ -9,33 +11,30 @@ venv/
 .idea/
 .vscode/
 .ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+kaggle.json
 
-# Licensed/raw data and derived article text must remain local.
-data/raw/*
-data/interim/*
-data/processed/*
-!data/raw/.gitkeep
-!data/interim/.gitkeep
-!data/processed/.gitkeep
+# Licensed/raw data and derived article text must remain local. Keep only the
+# empty directory markers used by the source tree.
+data/**
+!data/**/
+!data/**/.gitkeep
 
-# Generated experiment artifacts.
-outputs/*
-!outputs/tables/
-!outputs/figures/
-!outputs/models/
-!outputs/predictions/
-!outputs/logs/
+# Generated experiment artifacts. Keep only empty directory markers.
+outputs/**
+!outputs/**/
 !outputs/**/.gitkeep
 *.joblib
 *.pth
 *.pt
 *.log
 
-# LaTeX build artifacts (source remains tracked).
-manuscripts/*.aux
-manuscripts/*.bbl
-manuscripts/*.blg
-manuscripts/*.log
-manuscripts/*.out
-manuscripts/*.pdf
-
+# The submitted report is the compiled PDF only. LaTeX sources, review copies,
+# figures, and build artifacts remain local.
+reports/**
+!reports/final.pdf
+manuscripts/**

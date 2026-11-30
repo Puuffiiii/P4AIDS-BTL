@@ -55,23 +55,36 @@ python -m pip install -e .
 
 ### Google Colab quickstart
 
-Use [`notebooks/colab_quickstart.ipynb`](notebooks/colab_quickstart.ipynb)
-for the Colab workflow. In its first configuration cell, set:
+Use
+[`notebooks/livedoor_complete_pipeline_colab.ipynb`](notebooks/livedoor_complete_pipeline_colab.ipynb)
+as the canonical Colab workflow. It contains the complete data audit, EDA,
+feature engineering and extraction, exploratory diagnostics, all figures and
+metrics, and one non-duplicated E0–E5 run across the configured seeds. In its
+first configuration cell, set:
 
 - `REPO_URL` to the GitHub/GitLab clone URL;
 - `DATA_PATH` to a Livedoor dataset file or directory, normally in Google
   Drive; and
 - `OUTPUT_ROOT` to a persistent Google Drive directory.
 
-The notebook then mounts Drive, clones and installs the project, runs the test
-suite, validates the configuration, audits the actual dataset, and runs E0–E3.
-Its default `QUICK_SMOKE_RUN=True` limits vocabulary size and is only a software
-check. Set it to `False` and rerun before using measurements in a report.
+The notebook mounts Drive, installs the project, and downloads the public
+Kaggle dataset anonymously with `kagglehub` when `DATA_PATH` is empty. It does
+not use `kaggle.json`, an API token, or Colab Secrets. Public resources that
+Kaggle marks as requiring user consent must still be accepted on Kaggle first
+or placed in `DATA_PATH` manually.
 
-E4–E5 remain disabled in the notebook until `RUN_E4_E5=True` and a separate,
-human-reviewed marker file with `locked=true` is supplied. Kaggle download is
-optional and disabled by default; use Colab Secrets/environment variables or
-`~/.kaggle/kaggle.json`, never a credential committed to the repository.
+The official runner loads `configs/e5_mitigation.yaml` once, which executes the
+inherited E0–E5 matrix without repeatedly retraining cumulative configurations.
+The default seeds are `[1, 2, 67]`. E4 and E5 additionally require a configured,
+semantically reviewed marker file with `locked=true`; without one they are
+recorded as `skipped` while E0–E3 still complete. The supplied reviewed rule
+file is AI-assisted and must not be described as independent human validation.
+
+The older notebooks remain available as legacy focused entry points:
+
+- `notebooks/text_dataset_deep_analysis.ipynb`: EDA/exploratory analysis only;
+- `notebooks/colab_quickstart.ipynb`: previous experiment-only Colab runner;
+- `notebooks/livedoor_research.ipynb`: minimal local package runner.
 
 ## 2. Prepare the actual dataset
 
@@ -174,17 +187,6 @@ jnr run --config configs/e5_mitigation.yaml \
   --set train.seeds='[17, 42, 73]'
 ```
 
-For a quick smoke run, reduce only bootstrap cost and feature size; do not use
-that run as the final report result:
-
-```bash
-jnr run --config configs/e5_mitigation.yaml \
-  --set data.path=data/raw \
-  --set eval.bootstrap_replicates=20 \
-  --set model.vectorizer.max_features=5000 \
-  --set output.root=/tmp/jnr_smoke
-```
-
 ## 7. Output contract
 
 Each run is stored below `output.root/<experiment_name>`:
@@ -238,13 +240,20 @@ and the complete E0–E5 artifact flow.
 ```text
 configs/                       resolved experiment and review templates
 data/                          ignored raw/interim/processed local data
-notebooks/                     local runner and guarded Colab quickstart
-reports/                       report skeleton; no fabricated findings
+notebooks/                     canonical complete Colab notebook and legacy runners
+reports/final.pdf              compiled submission report
 src/japanese_news_robustness/  loaders, audit, split, models, metrics, runner
 tests/                         unit and end-to-end software tests
 tools/                         thin source-tree command wrappers
 outputs/                       ignored generated results
-manuscripts/                   LaTeX report source and bibliography
+```
+
+The canonical notebook is generated deterministically from the maintained EDA
+notebook and the Colab/pipeline wrapper:
+
+```bash
+python tools/build_complete_pipeline_notebook.py
+python tools/build_complete_pipeline_notebook.py --check
 ```
 
 ## 10. Reproducibility and interpretation rules

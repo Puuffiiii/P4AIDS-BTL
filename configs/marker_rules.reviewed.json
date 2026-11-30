@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "locked": true,
+  "placeholder": "[EDITORIAL_REMOVED]",
+  "rules": [
+    {
+      "id": "related_articles_heading",
+      "pattern": "^■関連記事\\s*$",
+      "fields": [
+        "body"
+      ],
+      "flags": [
+        "MULTILINE"
+      ],
+      "enabled": true,
+      "approved": true,
+      "semantic_review": "editorial_non_semantic",
+      "rationale": "Section heading for related articles; replacing only the heading does not remove article content or linked titles."
+    },
+    {
+      "id": "related_links_heading",
+      "pattern": "^■関連リンク\\s*$",
+      "fields": [
+        "body"
+      ],
+      "flags": [
+        "MULTILINE"
+      ],
+      "enabled": true,
+      "approved": true,
+      "semantic_review": "editorial_non_semantic",
+      "rationale": "Section heading for related links; replacing only the heading preserves the article and all linked titles."
+    },
+    {
+      "id": "article_author_byline",
+      "pattern": "^記事執筆：[^\\n]+$",
+      "fields": [
+        "body"
+      ],
+      "flags": [
+        "MULTILINE"
+      ],
+      "enabled": true,
+      "approved": true,
+      "semantic_review": "editorial_non_semantic",
+      "rationale": "Editorial author byline metadata; replacing it leaves the news content unchanged."
+    },
+    {
+      "id": "sports_watch_brand_prefix",
+      "pattern": "^【Sports Watch】",
+      "fields": [
+        "title"
+      ],
+      "flags": [],
+      "enabled": true,
+      "approved": true,
+      "semantic_review": "editorial_non_semantic",
+      "rationale": "Published-channel branding at the start of a title; replacing the brand prefix preserves the title topic."
+    }
+  ]
+}
