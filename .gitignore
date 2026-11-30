@@ -36,5 +36,5 @@ outputs/**
 # The submitted report is the compiled PDF only. LaTeX sources, review copies,
 # figures, and build artifacts remain local.
 reports/**
-!reports/final.pdf
+!reports/final_BTL.pdf
 manuscripts/**
